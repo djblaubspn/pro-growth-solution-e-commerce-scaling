@@ -18,27 +18,34 @@ export function ROICalculator() {
       current: currentRevenue,
       projected: projectedRevenue,
       monthly: monthlyLift,
-      yearly: yearlyLift
+      yearly: yearlyLift,
+      targetConv: improvedConversion
     };
   }, [traffic, conversion, ticket]);
-  const formatCurrency = (val: number) => 
-    new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(val);
+  const formatCurrency = (val: number) =>
+    new Intl.NumberFormat('es-ES', { 
+      style: 'currency', 
+      currency: 'EUR', 
+      maximumFractionDigits: 0 
+    }).format(val);
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full max-w-5xl mx-auto">
-      <Card className="glass-card border-white/10">
-        <CardHeader>
-          <CardTitle className="text-xl font-bold flex items-center gap-2">
-            <TrendingUp className="text-brand-amber h-5 w-5" />
-            Configura tu E-commerce
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full max-w-6xl mx-auto">
+      <Card className="glass-card border-white/10 p-2 md:p-4">
+        <CardHeader className="pb-6">
+          <CardTitle className="text-2xl font-black tracking-tight flex items-center gap-3">
+            <div className="p-2 bg-brand-amber/10 rounded-lg">
+              <TrendingUp className="text-brand-amber h-6 w-6" />
+            </div>
+            Tu Escenario Actual
           </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-8">
-          <div className="space-y-4">
+        <CardContent className="space-y-10">
+          <div className="space-y-5">
             <div className="flex justify-between items-center">
-              <label className="text-sm font-medium flex items-center gap-2">
-                <Users className="h-4 w-4 text-muted-foreground" /> Visitas Mensuales
+              <label className="text-sm font-bold uppercase tracking-widest text-zinc-400 flex items-center gap-2">
+                <Users className="h-4 w-4" /> Visitas/Mes
               </label>
-              <span className="text-brand-amber font-mono font-bold">{traffic[0].toLocaleString()}</span>
+              <span className="text-brand-amber font-mono text-xl font-black">{traffic[0].toLocaleString()}</span>
             </div>
             <Slider
               value={traffic}
@@ -48,12 +55,12 @@ export function ROICalculator() {
               className="py-2"
             />
           </div>
-          <div className="space-y-4">
+          <div className="space-y-5">
             <div className="flex justify-between items-center">
-              <label className="text-sm font-medium flex items-center gap-2">
-                <TrendingUp className="h-4 w-4 text-muted-foreground" /> Tasa de Conversión (%)
+              <label className="text-sm font-bold uppercase tracking-widest text-zinc-400 flex items-center gap-2">
+                <TrendingUp className="h-4 w-4" /> Conversión (%)
               </label>
-              <span className="text-brand-amber font-mono font-bold">{conversion[0].toFixed(1)}%</span>
+              <span className="text-brand-amber font-mono text-xl font-black">{conversion[0].toFixed(1)}%</span>
             </div>
             <Slider
               value={conversion}
@@ -63,12 +70,12 @@ export function ROICalculator() {
               className="py-2"
             />
           </div>
-          <div className="space-y-4">
+          <div className="space-y-5">
             <div className="flex justify-between items-center">
-              <label className="text-sm font-medium flex items-center gap-2">
-                <DollarSign className="h-4 w-4 text-muted-foreground" /> Ticket Medio (€)
+              <label className="text-sm font-bold uppercase tracking-widest text-zinc-400 flex items-center gap-2">
+                <DollarSign className="h-4 w-4" /> Ticket Medio (€)
               </label>
-              <span className="text-brand-amber font-mono font-bold">{ticket[0]}€</span>
+              <span className="text-brand-amber font-mono text-xl font-black">{ticket[0]}€</span>
             </div>
             <Slider
               value={ticket}
@@ -80,32 +87,58 @@ export function ROICalculator() {
           </div>
         </CardContent>
       </Card>
-      <div className="flex flex-col justify-center space-y-6">
-        <div className="glass-card p-8 rounded-2xl relative overflow-hidden group">
-          <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-            <ShoppingCart className="h-24 w-24" />
+      <div className="flex flex-col justify-between space-y-6">
+        <div className="glass-card p-8 md:p-12 rounded-3xl relative overflow-hidden group flex-grow flex flex-col justify-center border-brand-amber/20 bg-gradient-to-br from-zinc-900/80 to-brand-dark shadow-glow">
+          <div className="absolute -top-6 -right-6 p-4 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
+            <ShoppingCart className="h-48 w-48" />
           </div>
-          <p className="text-sm text-muted-foreground uppercase tracking-widest mb-2 font-semibold">Crecimiento Mensual Proyectado</p>
-          <motion.h3 
-            key={results.monthly}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-6xl font-black text-brand-amber"
-          >
-            +{formatCurrency(results.monthly)}
-          </motion.h3>
-          <p className="mt-4 text-zinc-400 text-sm leading-relaxed">
-            Aplicando nuestra <span className="text-white font-semibold">Ingeniería de Atención</span>, tu e-commerce podría facturar un total de <span className="text-white font-bold">{formatCurrency(results.projected)}</span> al mes.
-          </p>
+          <div className="relative z-10 space-y-4">
+            <p className="text-xs md:text-sm text-brand-amber uppercase tracking-[0.3em] font-black">Crecimiento Mensual Proyectado</p>
+            <div className="h-[70px] flex items-center">
+              <AnimatePresence mode="wait">
+                <motion.h3
+                  key={results.monthly}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 10 }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
+                  className="text-5xl md:text-7xl font-black text-white tracking-tighter"
+                >
+                  +{formatCurrency(results.monthly)}
+                </motion.h3>
+              </AnimatePresence>
+            </div>
+            <p className="mt-6 text-zinc-400 text-base md:text-lg leading-relaxed max-w-md">
+              Implementando nuestra <span className="text-white font-bold">Ingeniería de Atención</span>, tu facturación mensual pasaría a ser de <span className="text-brand-amber font-black">{formatCurrency(results.projected)}</span>.
+            </p>
+          </div>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <div className="glass-card p-4 rounded-xl">
-            <p className="text-xs text-muted-foreground mb-1 uppercase">Extra Anual</p>
-            <p className="text-xl font-bold text-white">+{formatCurrency(results.yearly)}</p>
+          <div className="glass-card p-5 md:p-6 rounded-2xl border-white/5">
+            <p className="text-[10px] md:text-xs text-zinc-500 mb-2 uppercase tracking-widest font-black">Extra Anual</p>
+            <AnimatePresence mode="wait">
+              <motion.p 
+                key={results.yearly}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="text-xl md:text-2xl font-black text-white"
+              >
+                +{formatCurrency(results.yearly)}
+              </motion.p>
+            </AnimatePresence>
           </div>
-          <div className="glass-card p-4 rounded-xl">
-            <p className="text-xs text-muted-foreground mb-1 uppercase">Conversión Objetivo</p>
-            <p className="text-xl font-bold text-brand-amber">{(conversion[0] + 1.5).toFixed(1)}%</p>
+          <div className="glass-card p-5 md:p-6 rounded-2xl border-brand-amber/20 bg-brand-amber/5">
+            <p className="text-[10px] md:text-xs text-zinc-500 mb-2 uppercase tracking-widest font-black">Conv. Objetivo</p>
+            <AnimatePresence mode="wait">
+              <motion.p 
+                key={results.targetConv}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="text-xl md:text-2xl font-black text-brand-amber"
+              >
+                {results.targetConv.toFixed(1)}%
+              </motion.p>
+            </AnimatePresence>
           </div>
         </div>
       </div>
