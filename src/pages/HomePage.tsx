@@ -1,18 +1,20 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  ArrowRight, 
-  BarChart3, 
-  Target, 
-  Zap, 
-  ShieldCheck, 
-  ArrowUpRight, 
+import {
+  ArrowRight,
+  BarChart3,
+  Target,
+  Zap,
+  ShieldCheck,
+  ArrowUpRight,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  Calendar
 } from 'lucide-react';
 import { ROICalculator } from '@/components/ROICalculator';
+import { CalendlyWidget } from '@/components/CalendlyWidget';
+import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Toaster } from '@/components/ui/sonner';
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -21,6 +23,13 @@ const fadeInUp = {
   transition: { duration: 0.6 }
 };
 export function HomePage() {
+  const scrollToBooking = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const element = document.getElementById('booking');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
   return (
     <div className="min-h-screen bg-zinc-950 text-foreground selection:bg-brand-amber selection:text-white">
       {/* Hero Section */}
@@ -28,7 +37,7 @@ export function HomePage() {
         <div className="absolute inset-0 bg-gradient-dark pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center space-y-8 max-w-4xl mx-auto">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5 }}
@@ -37,7 +46,7 @@ export function HomePage() {
               <Zap className="h-3 w-3 fill-current" />
               Exclusivo para E-commerce {">"} €30K/mes
             </motion.div>
-            <motion.h1 
+            <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -45,22 +54,22 @@ export function HomePage() {
             >
               Escalamos tu Marca a <span className="text-gradient-gold">€100K Mensuales</span>
             </motion.h1>
-            <motion.p 
+            <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.5 }}
               className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed"
             >
-              No somos una agencia. Somos tu <span className="text-white font-bold">Growth Partner</span>. 
+              No somos una agencia. Somos tu <span className="text-white font-bold">Growth Partner</span>.
               Implementamos ingeniería de atención y conversión para dominar tu nicho.
             </motion.p>
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.8 }}
               className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
-              <a href="#calculator" className="btn-premium group">
+              <a href="#booking" onClick={scrollToBooking} className="btn-premium group">
                 Reservar Auditoría Gratuita
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </a>
@@ -80,23 +89,23 @@ export function HomePage() {
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { 
-                title: "Tráfico de Baja Calidad", 
+              {
+                title: "Tráfico de Baja Calidad",
                 desc: "Estás lanzando anuncios sin una estrategia de data-segmentación real, atrayendo curiosos, no compradores.",
                 icon: AlertCircle
               },
-              { 
-                title: "Fuga de Conversión", 
+              {
+                title: "Fuga de Conversión",
                 desc: "Tu tienda pierde el 98% de las visitas por falta de persuasión psicológica y optimización de UX.",
                 icon: Target
               },
-              { 
-                title: "LTV Insostenible", 
+              {
+                title: "LTV Insostenible",
                 desc: "Dependes 100% de captación nueva. Sin retención, tu margen se lo queda Mark Zuckerberg.",
                 icon: BarChart3
               }
             ].map((item, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 {...fadeInUp}
                 transition={{ delay: i * 0.1 }}
@@ -144,7 +153,9 @@ export function HomePage() {
                 ))}
               </div>
               <div className="pt-4">
-                <Button variant="outline" className="rounded-full border-zinc-700 hover:bg-zinc-800">Ver Detalles del Caso</Button>
+                <Button variant="outline" asChild className="rounded-full border-zinc-700 hover:bg-zinc-800">
+                  <a href="#booking" onClick={scrollToBooking}>Ver Detalles del Caso</a>
+                </Button>
               </div>
             </div>
             <div className="bg-zinc-900 flex items-center justify-center p-12 border-l border-white/5 relative">
@@ -164,6 +175,29 @@ export function HomePage() {
                </div>
             </div>
           </div>
+        </div>
+      </section>
+      {/* Booking Section */}
+      <section id="booking" className="py-24 md:py-32 bg-zinc-900/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div {...fadeInUp} className="text-center mb-16 space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-brand-amber/10 text-brand-amber text-xs font-bold uppercase tracking-widest border border-brand-amber/20">
+              <Calendar className="h-3 w-3" />
+              Agenda Reservada
+            </div>
+            <h2 className="text-4xl md:text-6xl font-black">Reserva tu Auditoría Estratégica</h2>
+            <p className="text-zinc-400 max-w-2xl mx-auto text-lg">
+              En esta llamada de 15 minutos analizaremos tus números actuales y trazaremos la hoja de ruta para tu próximo salto de facturación.
+            </p>
+          </motion.div>
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <CalendlyWidget />
+          </motion.div>
         </div>
       </section>
       {/* Warranty Section */}
@@ -188,7 +222,7 @@ export function HomePage() {
             <p className="text-zinc-500">Solo aceptamos 1 nuevo Growth Partner al mes para asegurar calidad extrema.</p>
           </div>
           <div className="flex flex-col items-center gap-6">
-            <a href="mailto:growth@progrowth.com" className="btn-premium group">
+            <a href="#booking" onClick={scrollToBooking} className="btn-premium group">
               Aplicar para una Auditoría
               <ArrowUpRight className="ml-2 h-5 w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
             </a>
@@ -205,6 +239,7 @@ export function HomePage() {
           </div>
         </div>
       </footer>
+      <WhatsAppButton />
       <Toaster richColors closeButton theme="dark" />
     </div>
   );
