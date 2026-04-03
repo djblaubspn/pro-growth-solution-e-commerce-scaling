@@ -1,6 +1,6 @@
 # Pro Growth Solution
 
-[![[cloudflarebutton]]](https://deploy.workers.cloudflare.com/?url=${repositoryUrl})
+[![[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/djblaubspn/pro-growth-solution-e-commerce-scaling)]](https://deploy.workers.cloudflare.com/?url=${repositoryUrl})
 
 A professional full-stack application powered by Cloudflare Workers, featuring a reactive frontend with modern UI components and backend Durable Objects for scalable, stateful data management. This template demonstrates a real-world chat application with users, chat boards, and messaging, built for performance and ease of deployment.
 
@@ -145,7 +145,7 @@ bun run deploy
 
 Your app will be live at `https://your-project.your-account.workers.dev`.
 
-[![[cloudflarebutton]]](https://deploy.workers.cloudflare.com/?url=${repositoryUrl})
+[![[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/djblaubspn/pro-growth-solution-e-commerce-scaling)]](https://deploy.workers.cloudflare.com/?url=${repositoryUrl})
 
 ## Project Structure
 
